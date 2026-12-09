@@ -27,11 +27,11 @@
         </button>
 
         <nav class="main-nav" id="main-navigation" aria-label="Huvudnavigation">
-            <ul>
-                <li><a href="index.html" aria-current="page">Hem</a></li>
-                <li><a href="skivor.html">Skivor</a></li>
-                <li><a href="nyheter.html">Nyheter</a></li>
-                <li><a href="om-oss.html">Om oss</a></li>
-            </ul>
+            <?php 
+            wp_nav_menu([
+                "theme_locations" => "main-menu",
+                "container" => false
+            ]); 
+            ?>
         </nav>
     </header>
