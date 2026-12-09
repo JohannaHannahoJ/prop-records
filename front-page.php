@@ -5,23 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>pRop Records | Musik för nyfikna öron</title>
+    <title><?php echo wp_get_document_title(); ?></title>
 
     <meta name="description"
         content="pRop Records är en skivbutik för alla sorters musikälskare. Upptäck skivor, nya favoriter, recensioner och musikaliska guldkorn.">
 
-    <!-- Favicon för webbläsare -->
-    <link rel="icon" type="image/x-icon" href="<?php echo get_template_directory_uri() ?>/favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="<?php echo get_template_directory_uri() ?>/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="<?php echo get_template_directory_uri() ?>/favicon-16x16.png">
-
-    <!-- Apple -->
-    <link rel="apple-touch-icon" sizes="180x180" href="<?php echo get_template_directory_uri() ?>/apple-touch-icon.png">
-
-    <!-- Android / Chrome -->
-    <link rel="icon" type="image/png" sizes="192x192" href="<?php echo get_template_directory_uri() ?>/android-chrome-192x192.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="<?php echo get_template_directory_uri() ?>/android-chrome-512x512.png">
-    
     <link rel="stylesheet" href="<?php echo get_template_directory_uri() ?>/css/style.css">
     <?php wp_head(); ?>
 </head>
