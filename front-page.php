@@ -11,18 +11,18 @@
         content="pRop Records är en skivbutik för alla sorters musikälskare. Upptäck skivor, nya favoriter, recensioner och musikaliska guldkorn.">
 
     <!-- Favicon för webbläsare -->
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="icon" type="image/x-icon" href="<?php echo get_template_directory_uri() ?>/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="<?php echo get_template_directory_uri() ?>/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="<?php echo get_template_directory_uri() ?>/favicon-16x16.png">
 
     <!-- Apple -->
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="<?php echo get_template_directory_uri() ?>/apple-touch-icon.png">
 
     <!-- Android / Chrome -->
-    <link rel="icon" type="image/png" sizes="192x192" href="android-chrome-192x192.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="android-chrome-512x512.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="<?php echo get_template_directory_uri() ?>/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="<?php echo get_template_directory_uri() ?>/android-chrome-512x512.png">
     
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="<?php echo get_template_directory_uri() ?>/css/style.css">
     <?php wp_head(); ?>
 </head>
 
@@ -30,7 +30,7 @@
     <a href="#main-content" class="skip-link">Hoppa till innehåll</a>
     <header class="site-header">
         <a href="index.html" class="site-logo">
-            <img src="images/prop-logo-dark.svg" alt="pRop Records - startsida">
+            <img src="<?php echo get_template_directory_uri() ?>/images/prop-logo-dark.svg" alt="pRop Records - startsida">
         </a>
 
         <button class="navbar-toggler" type="button" aria-controls="main-navigation" aria-expanded="false"
@@ -63,7 +63,7 @@
             </div>
         
             <div class="hero-image">
-                <img src="images/record-woman.jpg" alt="Kvinna som letar skivor i en skivbutik">
+                <img src="<?php echo get_template_directory_uri() ?>/images/record-woman.jpg" alt="Kvinna som letar skivor i en skivbutik">
             </div>
         </section>
 
@@ -81,7 +81,7 @@
                 <article class="home-record-card">
                     <a href="skivor.html" class="home-record-link">
                         <div class="record-cover">
-                            <img src="images/records/velvet-hours.jpg"
+                            <img src="<?php echo get_template_directory_uri() ?>/images/records/velvet-hours.jpg"
                                 alt="Skivomslag till Rooms Without Windows">
                         </div>
                         <div class="record-info">
@@ -96,7 +96,7 @@
                 <article class="home-record-card">
                     <a href="skivor.html" class="home-record-link">
                         <div class="record-cover">
-                            <img src="images/records/maja-sol.jpg"
+                            <img src="<?php echo get_template_directory_uri() ?>/images/records/maja-sol.jpg"
                                 alt="Skivomslag till Allt det osagda">
                         </div>
                         <div class="record-info">
@@ -111,7 +111,7 @@
                 <article class="home-record-card">
                     <a href="skivor.html" class="home-record-link">
                         <div class="record-cover">
-                            <img src="images/records/northbound.jpg"
+                            <img src="<?php echo get_template_directory_uri() ?>/images/records/northbound.jpg"
                                 alt="Skivomslag till Static Hearts">
                         </div>
                         <div class="record-info">
@@ -144,7 +144,7 @@
                 <article class="home-news-card">
                     <a href="artikel.html" class="home-news-link">
                         <div class="home-news-image">
-                            <img src="images/news/record-store-color.jpg"
+                            <img src="<?php echo get_template_directory_uri() ?>/images/news/record-store-color.jpg"
                                 alt="Julstämning bland skivor i pRop Records butik">
                         </div>
                         <div class="home-news-content">
@@ -163,7 +163,7 @@
                 <article class="home-news-card">
                     <a href="artikel.html" class="home-news-link">
                         <div class="home-news-image">
-                            <img src="images/records/velvet-hours.jpg"
+                            <img src="<?php echo get_template_directory_uri() ?>/images/records/velvet-hours.jpg"
                                 alt="Skivomslag till Rooms Without Windows">
                         </div>
                         <div class="home-news-content">
@@ -190,7 +190,7 @@
     <footer class="site-footer">
         <div class="footer-main">
             <a href="index.html" class="footer-logo">
-                <img src="images/prop-logo-light.svg" alt="pRop Records">
+                <img src="<?php echo get_template_directory_uri() ?>/images/prop-logo-light.svg" alt="pRop Records">
             </a>
 
             <p>Musik för nyfikna öron.</p>
@@ -207,7 +207,7 @@
         </div>
     </footer>
 
-    <script src="js/main.js"></script>
+    <script src="<?php echo get_template_directory_uri() ?>/js/main.js"></script>
     <?php wp_footer(); ?>
 </body>
 
