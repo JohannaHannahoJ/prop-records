@@ -10,3 +10,6 @@ function register_my_menus() {
         )
     );
 }
+
+// Aktivera utvald bild
+add_theme_support("post-thumbnails");
