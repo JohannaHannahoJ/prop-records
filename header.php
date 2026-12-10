@@ -17,7 +17,7 @@
 <body>
     <a href="#main-content" class="skip-link">Hoppa till innehåll</a>
     <header class="site-header">
-        <a href="index.html" class="site-logo">
+        <a href="<?= get_home_url(); ?>" class="site-logo">
             <img src="<?php echo get_template_directory_uri() ?>/images/prop-logo-dark.svg" alt="pRop Records - startsida">
         </a>
 

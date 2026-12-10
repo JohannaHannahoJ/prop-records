@@ -1,7 +1,7 @@
 
     <footer class="site-footer">
         <div class="footer-main">
-            <a href="index.html" class="footer-logo">
+            <a href="<?= get_home_url(); ?>" class="footer-logo">
                 <img src="<?php echo get_template_directory_uri() ?>/images/prop-logo-light.svg" alt="pRop Records">
             </a>
 
