@@ -24,65 +24,78 @@
     <!-- Nya skivor -->
     <section class="home-records" aria-labelledby="home-records-title">
         <div class="home-section-header">
-            <p class="eyebrow">UTVALT AV pROP RECORDS</p>
-            <h2 id="home-records-title">Nya skivor i butiken</h2>
-            <p>Nya upptäckter och favoriter som vi gärna delar med oss av.</p>
+            <p class="eyebrow">
+                <?php echo esc_html(get_post_meta(get_the_ID(), 'home_records_eyebrow', true)); ?>
+            </p>
+
+            <h2 id="home-records-title">
+                <?php echo esc_html(get_post_meta(get_the_ID(), 'home_records_title', true)); ?>
+            </h2>
+
+            <p>
+                <?php echo esc_html(get_post_meta(get_the_ID(), 'home_records_intro', true)); ?>
+            </p>
         </div>
 
         <div class="home-records-grid">
 
-            <article class="home-record-card">
-                <a href="skivor.html" class="home-record-link">
-                    <div class="record-cover">
-                        <img src="<?php echo get_template_directory_uri() ?>/images/records/velvet-hours.jpg"
-                            alt="Skivomslag till Rooms Without Windows">
-                    </div>
-                    <div class="record-info">
-                        <p class="record-genre">DRÖMPOP</p>
-                        <h3>Rooms Without Windows</h3>
-                        <p class="record-artist">The Velvet Hours</p>
-                        <p class="record-price">249 kr</p>
-                    </div>
-                </a>
-            </article>
+            <?php
+            $records = new WP_Query(array(
+                'category_name' => 'skivor',
+                'posts_per_page' => 3
+            ));
 
-            <article class="home-record-card">
-                <a href="skivor.html" class="home-record-link">
-                    <div class="record-cover">
-                        <img src="<?php echo get_template_directory_uri() ?>/images/records/maja-sol.jpg"
-                            alt="Skivomslag till Allt det osagda">
-                    </div>
-                    <div class="record-info">
-                        <p class="record-genre">SOUL / POP</p>
-                        <h3>Allt det osagda</h3>
-                        <p class="record-artist">Maja Sol</p>
-                        <p class="record-price">229 kr</p>
-                    </div>
-                </a>
-            </article>
+            if ($records->have_posts()) :
+                while ($records->have_posts()) :
+                    $records->the_post();
+            ?>
 
-            <article class="home-record-card">
-                <a href="skivor.html" class="home-record-link">
-                    <div class="record-cover">
-                        <img src="<?php echo get_template_directory_uri() ?>/images/records/northbound.jpg"
-                            alt="Skivomslag till Static Hearts">
-                    </div>
-                    <div class="record-info">
-                        <p class="record-genre">ALTERNATIV ROCK</p>
-                        <h3>Static Hearts</h3>
-                        <p class="record-artist">Northbound</p>
-                        <p class="record-price">259 kr</p>
-                    </div>
-                </a>
-            </article>
+                    <article class="home-record-card">
+                        <a href="<?php echo esc_url(get_permalink(get_page_by_path('skivor'))); ?>" class="home-record-link">
+
+                            <div class="record-cover">
+                                <?php the_post_thumbnail('large'); ?>
+                            </div>
+
+                            <div class="record-info">
+
+                                <?php
+                                $categories = get_the_category();
+
+                                foreach ($categories as $category) {
+                                    if ($category->slug !== 'skivor') {
+                                        echo '<p class="record-genre">' . esc_html($category->name) . '</p>';
+                                        break;
+                                    }
+                                }
+                                ?>
+
+                                <h3><?php the_title(); ?></h3>
+
+                                <p class="record-artist">
+                                    <?php echo esc_html(get_post_meta(get_the_ID(), 'record_artist', true)); ?>
+                                </p>
+
+                                <p class="record-price">
+                                    <?php echo esc_html(get_post_meta(get_the_ID(), 'record_price', true)); ?>
+                                </p>
+
+                            </div>
+                        </a>
+                    </article>
+
+            <?php
+                endwhile;
+                wp_reset_postdata();
+            endif;
+            ?>
 
         </div>
 
         <div class="home-section-footer">
-            <a href="skivor.html">Se alla skivor →</a>
+            <a href="<?php echo esc_url(get_permalink(get_page_by_path('skivor'))); ?>">Se alla skivor →</a>
         </div>
     </section>
-
 
     <!-- Senaste nyheter -->
     <section class="home-news" aria-labelledby="home-news-title">
