@@ -832,7 +832,7 @@ h3 {
     font: inherit;
 }
 
-.contact-form button {
+.contact-form input.wpcf7-submit {
     align-self: flex-start;
     padding: 0.75rem 1.5rem;
     border: none;
@@ -843,7 +843,7 @@ h3 {
     transition: background-color var(--transition);
 }
 
-.contact-form button:hover {
+.contact-form input.wpcf7-submit:hover {
     background-color: var(--color-text);
 }
 

@@ -96,29 +96,10 @@
             </p>
         </div>
 
-        <form class="contact-form">
-            <div class="form-group">
-                <label for="name">Namn</label>
-                <input type="text" id="name" name="name" required>
-            </div>
+        <div class="contact-form">
+            <?php echo do_shortcode('[contact-form-7 id="f578b3d" title="Kontakta oss"]'); ?>
+        </div>
 
-            <div class="form-group">
-                <label for="email">E-post</label>
-                <input type="email" id="email" name="email" required>
-            </div>
-
-            <div class="form-group">
-                <label for="subject">Ämne</label>
-                <input type="text" id="subject" name="subject" required>
-            </div>
-
-            <div class="form-group">
-                <label for="message">Meddelande</label>
-                <textarea id="message" name="message" rows="5" required></textarea>
-            </div>
-
-            <button type="submit">Skicka meddelande</button>
-        </form>
     </section>
 
 
