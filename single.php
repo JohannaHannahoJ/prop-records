@@ -63,6 +63,37 @@
 
                 <div class="article-body">
                     <?php the_content(); ?>
+
+                    <?php
+                    $event_date = get_post_meta(get_the_ID(), 'event_date', true);
+                    $event_time = get_post_meta(get_the_ID(), 'event_time', true);
+                    $event_place = get_post_meta(get_the_ID(), 'event_place', true);
+                    $event_admission = get_post_meta(get_the_ID(), 'event_admission', true);
+                    ?>
+
+                    <?php if ($event_date || $event_time || $event_place || $event_admission) : ?>
+                        <aside class="article-event-info">
+
+                            <h2>Välkommen till glöggmingel!</h2>
+
+                            <?php if ($event_date) : ?>
+                                <p><strong>Datum:</strong> <?php echo esc_html($event_date); ?></p>
+                            <?php endif; ?>
+
+                            <?php if ($event_time) : ?>
+                                <p><strong>Tid:</strong> <?php echo esc_html($event_time); ?></p>
+                            <?php endif; ?>
+
+                            <?php if ($event_place) : ?>
+                                <p><strong>Plats:</strong> <?php echo esc_html($event_place); ?></p>
+                            <?php endif; ?>
+
+                            <?php if ($event_admission) : ?>
+                                <p><?php echo esc_html($event_admission); ?></p>
+                            <?php endif; ?>
+
+                        </aside>
+                    <?php endif; ?>
                 </div>
 
                 <?php
