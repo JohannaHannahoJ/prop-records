@@ -1296,7 +1296,8 @@ h3 {
     transition: color var(--transition);
 }
 
-.footer-contact a+a {
+.footer-contact a,
+.footer-contact .footer-widget {
     margin-top: 1.5rem;
 }
 
