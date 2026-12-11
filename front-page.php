@@ -107,47 +107,66 @@
 
         <div class="home-news-grid">
 
-            <article class="home-news-card">
-                <a href="artikel.html" class="home-news-link">
-                    <div class="home-news-image">
-                        <img src="<?php echo get_template_directory_uri() ?>/images/news/record-store-color.jpg"
-                            alt="Julstämning bland skivor i pRop Records butik">
-                    </div>
-                    <div class="home-news-content">
-                        <p class="news-category">EVENEMANG</p>
-                        <h3>Glögg, musik och skivsnack</h3>
-                        <p class="news-ingress">
-                            Vi tänder ljusen, värmer glöggen och fyller
-                            butiken med musik. Välkommen på glöggmingel
-                            hos pRop Records!
-                        </p>
-                        <span class="news-read-more">Läs mer →</span>
-                    </div>
-                </a>
-            </article>
+            <?php
+            $news = new WP_Query(array(
+                'category_name' => 'nyheter',
+                'posts_per_page' => 2
+            ));
 
-            <article class="home-news-card">
-                <a href="artikel.html" class="home-news-link">
-                    <div class="home-news-image">
-                        <img src="<?php echo get_template_directory_uri() ?>/images/records/velvet-hours.jpg"
-                            alt="Skivomslag till Rooms Without Windows">
-                    </div>
-                    <div class="home-news-content">
-                        <p class="news-category">SKIVSLÄPP</p>
-                        <h3>Ny musik från The Velvet Hours</h3>
-                        <p class="news-ingress">
-                            Rooms Without Windows har landat i butiken.
-                            Ett album för sena kvällar och långa lyssningar.
-                        </p>
-                        <span class="news-read-more">Läs mer →</span>
-                    </div>
-                </a>
-            </article>
+            if ($news->have_posts()) :
+                while ($news->have_posts()) :
+                    $news->the_post();
+
+                    $categories = get_the_category();
+                    $teaser_title = get_post_meta(get_the_ID(), 'news_teaser_title', true);
+            ?>
+
+                    <article class="home-news-card">
+                        <a href="<?php the_permalink(); ?>" class="home-news-link">
+
+                            <div class="home-news-image">
+                                <?php the_post_thumbnail('large'); ?>
+                            </div>
+
+                            <div class="home-news-content">
+
+                                <p class="news-category">
+                                    <?php
+                                    foreach ($categories as $category) {
+                                        if ($category->slug !== 'nyheter') {
+                                            echo esc_html($category->name);
+                                            break;
+                                        }
+                                    }
+                                    ?>
+                                </p>
+
+                                <h3>
+                                    <?php echo esc_html($teaser_title ?: get_the_title()); ?>
+                                </h3>
+
+                                <p class="news-ingress">
+                                    <?php echo esc_html(get_the_excerpt()); ?>
+                                </p>
+
+                                <span class="news-read-more">Läs mer →</span>
+
+                            </div>
+                        </a>
+                    </article>
+
+            <?php
+                endwhile;
+                wp_reset_postdata();
+            endif;
+            ?>
 
         </div>
 
         <div class="home-section-footer">
-            <a href="nyheter.html">Alla nyheter →</a>
+            <a href="<?php echo esc_url(get_permalink(get_page_by_path('nyheter'))); ?>">
+                Alla nyheter →
+            </a>
         </div>
     </section>
 

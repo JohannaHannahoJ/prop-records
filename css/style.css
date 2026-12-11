@@ -1190,12 +1190,12 @@ h3 {
 
 .home-news-image {
     overflow: hidden;
+    aspect-ratio: 16 / 9;
 }
 
 .home-news-image img {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 9;
     object-fit: cover;
     transition: opacity var(--transition);
 }
