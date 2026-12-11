@@ -74,7 +74,12 @@
                     <?php if ($event_date || $event_time || $event_place || $event_admission) : ?>
                         <aside class="article-event-info">
 
-                            <h2>Välkommen till glöggmingel!</h2>
+                            <?php
+                            $event_title = get_post_meta(get_the_ID(), 'event_title', true);
+                            if ($event_title) :
+                            ?>
+                                <h2><?php echo esc_html($event_title); ?></h2>
+                            <?php endif; ?>
 
                             <?php if ($event_date) : ?>
                                 <p><strong>Datum:</strong> <?php echo esc_html($event_date); ?></p>
